@@ -1,7 +1,7 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../../services/cart.service';
-import { SITE } from '../../config/site.config';
+import { FEATURES, SITE } from '../../config/site.config';
 
 @Component({
   selector: 'app-header',
@@ -10,6 +10,7 @@ import { SITE } from '../../config/site.config';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
+  features = FEATURES;
   cart = inject(CartService);
   site = SITE;
   menuOpen = signal(false);

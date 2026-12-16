@@ -5,21 +5,22 @@ import { FeaturesComponent } from '../features/features.component';
 import { ProductListComponent } from '../product-list/product-list.component';
 import { VideoGalleryComponent } from '../video-gallery/video-gallery.component';
 import { ReviewsComponent } from '../reviews/reviews.component';
+import { FEATURES } from '../../config/site.config';
 
 /** Home page = all sections stacked together. Re-order them here. */
 @Component({
   selector: 'app-home',
   imports: [RouterLink, HeroComponent, FeaturesComponent, ProductListComponent, VideoGalleryComponent, ReviewsComponent],
   template: `
-    <app-hero />
-    <app-features />
-    <app-product-list />
-    <app-video-gallery />
-    <app-reviews />
+    @if(features.hero){<app-hero />} 
+    @if(features.features){<app-features />}
+     @if(features.productDetail){<app-product-list />}
+     @if(features.videos){<app-video-gallery />}
+    @if(features.reviews){<app-reviews />} 
     <section class="cta-band">
       <div class="container">
-        <h2>Ready to start your glow journey?</h2>
-        <p>Order today. Pay with Cash on Delivery.</p>
+        <!-- <h2>Ready to start your glow journey?</h2>
+        <p>Order today. Pay with Cash on Delivery.</p> -->
         <a routerLink="/products" class="btn btn-gold">Shop the Collection</a>
       </div>
     </section>
@@ -31,4 +32,6 @@ import { ReviewsComponent } from '../reviews/reviews.component';
     .cta-band .btn { background: #fff; color: var(--dark); }
   `,
 })
-export class HomeComponent {}
+export class HomeComponent {
+  features = FEATURES;
+}

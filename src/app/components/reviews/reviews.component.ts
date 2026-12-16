@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { REVIEWS } from '../../data/reviews';
+import { FEATURES } from '../../config/site.config';
 
 @Component({
   selector: 'app-reviews',
@@ -7,6 +8,7 @@ import { REVIEWS } from '../../data/reviews';
   styleUrl: './reviews.component.scss',
 })
 export class ReviewsComponent {
+  features = FEATURES
   reviews = REVIEWS;
   average = (REVIEWS.reduce((s, r) => s + r.rating, 0) / REVIEWS.length).toFixed(1);
 

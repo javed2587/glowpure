@@ -1,6 +1,21 @@
 // ============================================================
 //  SITE SETTINGS - change brand details here (one place).
 // ============================================================
+export const FEATURES = {
+  hero: false,
+  productDetail: false,
+  cart: false,
+  checkout: false,
+  reviews: false,
+  videos: false,
+  whatsapp: false,
+  features: false,
+  productlist: false,
+  products: false,
+  footer: false,
+  header: false,
+};
+
 export const SITE = {
   brandName: 'Glow Pure',
   logo: 'images/logo.png', // put the client logo at public/images/logo.png (do not edit the logo)

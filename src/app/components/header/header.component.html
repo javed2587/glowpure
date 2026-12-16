@@ -1,4 +1,5 @@
-<div class="announcement">✨ Free delivery on orders above {{ site.currency }} {{ site.freeDeliveryAbove }} · Cash on Delivery all over Pakistan</div>
+@if(features.header){
+  <div class="announcement">✨ Free delivery on orders above {{ site.currency }} {{ site.freeDeliveryAbove }} · Cash on Delivery all over Pakistan</div>
 
 <header [class.scrolled]="scrolled()">
   <div class="container nav">
@@ -29,3 +30,6 @@
     </div>
   </div>
 </header>
+}
+
+

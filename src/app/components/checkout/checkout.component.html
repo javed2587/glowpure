@@ -1,0 +1,70 @@
+<div class="page-banner"><h1>Checkout</h1><p>Cash on Delivery · Pay when you receive</p></div>
+
+<section class="section">
+  <div class="container">
+    @if (cart.lines().length === 0) {
+      <div class="empty">
+        <h2>Your cart is empty</h2>
+        <a routerLink="/products" class="btn btn-primary">Go to Shop</a>
+      </div>
+    } @else {
+      <div class="layout">
+        <form [formGroup]="form" (ngSubmit)="placeOrder()" class="card">
+          <h3>Delivery Details</h3>
+          <div class="two">
+            <label>Full Name *
+              <input formControlName="fullName" placeholder="e.g. Ayesha Khan" [class.err]="invalid('fullName')" />
+              @if (invalid('fullName')) { <small>Please enter your full name</small> }
+            </label>
+            <label>Phone / WhatsApp *
+              <input formControlName="phone" type="tel" placeholder="03xx xxxxxxx" [class.err]="invalid('phone')" />
+              @if (invalid('phone')) { <small>Please enter a valid phone number</small> }
+            </label>
+          </div>
+          <div class="two">
+            <label>Email (optional)
+              <input formControlName="email" type="email" placeholder="you@example.com" [class.err]="invalid('email')" />
+              @if (invalid('email')) { <small>Please enter a valid email</small> }
+            </label>
+            <label>City *
+              <input formControlName="city" placeholder="e.g. Lahore" [class.err]="invalid('city')" />
+              @if (invalid('city')) { <small>Please enter your city</small> }
+            </label>
+          </div>
+          <label>Complete Address *
+            <textarea formControlName="address" rows="3" placeholder="House #, Street, Area" [class.err]="invalid('address')"></textarea>
+            @if (invalid('address')) { <small>Please enter your full address</small> }
+          </label>
+          <label>Order Notes (optional)
+            <textarea formControlName="notes" rows="2" placeholder="Anything we should know?"></textarea>
+          </label>
+
+          <div class="payment">
+            <strong>💵 Cash on Delivery</strong>
+            <span>Pay in cash when your parcel arrives. Our team will call you to confirm the order.</span>
+          </div>
+
+          @if (error()) { <p class="error">{{ error() }}</p> }
+
+          <button type="submit" class="btn btn-primary btn-block" [disabled]="submitting()">
+            {{ submitting() ? 'Placing order...' : 'Place Order · ' + site.currency + ' ' + (cart.grandTotal() | number) }}
+          </button>
+        </form>
+
+        <aside class="card summary">
+          <h3>Your Order</h3>
+          @for (l of cart.lines(); track l.product.id) {
+            <div class="line">
+              <img [src]="l.product.images[0]" [alt]="l.product.name" />
+              <span>{{ l.product.name }} <small>× {{ l.quantity }}</small></span>
+              <strong>{{ site.currency }} {{ l.total | number }}</strong>
+            </div>
+          }
+          <p><span>Subtotal</span><span>{{ site.currency }} {{ cart.subtotal() | number }}</span></p>
+          <p><span>Delivery</span><span>{{ cart.delivery() === 0 ? 'FREE' : site.currency + ' ' + cart.delivery() }}</span></p>
+          <p class="total"><span>Total</span><span>{{ site.currency }} {{ cart.grandTotal() | number }}</span></p>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

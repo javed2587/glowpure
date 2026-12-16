@@ -1,0 +1,6 @@
+.videos { background: var(--dark); }
+.videos .section-head h2 { color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.frame { aspect-ratio: 9 / 12; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+h3 { color: var(--cream); font-size: 1.1rem; margin-top: 14px; text-align: center; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; } }

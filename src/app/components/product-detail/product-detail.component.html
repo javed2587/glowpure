@@ -1,0 +1,76 @@
+@if (product(); as p) {
+  <section class="section">
+    <div class="container">
+      <p class="crumbs"><a routerLink="/">Home</a> / <a routerLink="/products">Shop</a> / {{ p.name }}</p>
+
+      <div class="grid">
+        <!-- Gallery: images + video -->
+        <div class="gallery">
+          <div class="main-media">
+            @if (showVideo() && p.video) {
+              <app-video-player [video]="p.video" [autoplay]="true" />
+            } @else {
+              <img [src]="p.images[activeImage()]" [alt]="p.name" />
+            }
+          </div>
+          <div class="thumbs">
+            @for (img of p.images; track img; let i = $index) {
+              <button [class.active]="!showVideo() && activeImage() === i" (click)="activeImage.set(i); showVideo.set(false)">
+                <img [src]="img" [alt]="p.name" />
+              </button>
+            }
+            @if (p.video) {
+              <button class="video-thumb" [class.active]="showVideo()" (click)="showVideo.set(true)">▶<small>Video</small></button>
+            }
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="info">
+          @if (p.badge) { <span class="badge">{{ p.badge }}</span> }
+          <h1>{{ p.name }}</h1>
+          <div class="stars">★★★★★ <small>{{ p.rating }} / 5</small></div>
+          <p class="price-row">
+            <span class="price">{{ currency }} {{ p.price | number }}</span>
+            @if (p.oldPrice) { <span class="old-price">{{ currency }} {{ p.oldPrice | number }}</span> }
+            <span class="size">{{ p.size }}</span>
+          </p>
+          <p class="desc">{{ p.description }}</p>
+
+          <ul class="benefits">
+            @for (b of p.benefits; track b) { <li>✓ {{ b }}</li> }
+          </ul>
+
+          <div class="buy">
+            <div class="qty">
+              <button (click)="changeQty(-1)">−</button>
+              <span>{{ quantity() }}</span>
+              <button (click)="changeQty(1)">+</button>
+            </div>
+            <button class="btn btn-outline" (click)="addToCart()">{{ added() ? '✓ Added to Cart' : 'Add to Cart' }}</button>
+            <button class="btn btn-primary" (click)="buyNow()">Buy Now</button>
+          </div>
+
+          <div class="how"><h4>How to use</h4><p>{{ p.howToUse }}</p></div>
+          <p class="note">🚚 Cash on Delivery · 2-4 days delivery · Easy returns</p>
+        </div>
+      </div>
+
+      <h2 class="related-title">You may also like</h2>
+      <div class="related">
+        @for (r of related(); track r.id) {
+          <a [routerLink]="['/product', r.id]" class="rel">
+            <img [src]="r.images[0]" [alt]="r.name" />
+            <span>{{ r.name }}</span>
+            <strong>{{ currency }} {{ r.price | number }}</strong>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="section container not-found">
+    <h2>Product not found</h2>
+    <a routerLink="/products" class="btn btn-primary">Back to shop</a>
+  </section>
+}

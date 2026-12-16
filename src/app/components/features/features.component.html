@@ -1,0 +1,11 @@
+<section class="section features">
+  <div class="container grid">
+    @for (f of features; track f.title) {
+      <div class="card">
+        <div class="icon">{{ f.icon }}</div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+    }
+  </div>
+</section>

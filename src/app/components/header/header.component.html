@@ -1,0 +1,31 @@
+<div class="announcement">✨ Free delivery on orders above {{ site.currency }} {{ site.freeDeliveryAbove }} · Cash on Delivery all over Pakistan</div>
+
+<header [class.scrolled]="scrolled()">
+  <div class="container nav">
+    <a routerLink="/" class="logo" (click)="menuOpen.set(false)">
+      @if (!logoFailed()) {
+        <img [src]="site.logo" [alt]="site.brandName" (error)="logoFailed.set(true)" />
+      } @else {
+        <span class="logo-text">{{ site.brandName }}</span>
+      }
+    </a>
+
+    <nav [class.open]="menuOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="menuOpen.set(false)">Home</a>
+      <a routerLink="/products" routerLinkActive="active" (click)="menuOpen.set(false)">Shop</a>
+      <a routerLink="/" fragment="videos" (click)="menuOpen.set(false)">Videos</a>
+      <a routerLink="/" fragment="reviews" (click)="menuOpen.set(false)">Reviews</a>
+      <a routerLink="/" fragment="contact" (click)="menuOpen.set(false)">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <a routerLink="/cart" class="cart-btn" aria-label="Cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        @if (cart.count() > 0) { <span class="badge">{{ cart.count() }}</span> }
+      </a>
+      <button class="burger" (click)="toggleMenu()" aria-label="Menu" [class.open]="menuOpen()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

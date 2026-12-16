@@ -1,0 +1,25 @@
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Customer Love</span>
+      <h2>What Our Customers Say</h2>
+      <p><span class="stars">★★★★★</span> {{ average }} average from {{ reviews.length }}+ verified buyers</p>
+    </div>
+    <div class="grid">
+      @for (r of reviews; track $index) {
+        <figure class="card">
+          <div class="stars">{{ stars(r.rating) }}</div>
+          <blockquote>“{{ r.text }}”</blockquote>
+          <figcaption>
+            @if (r.avatar) { <img [src]="r.avatar" [alt]="r.name" class="avatar" /> }
+            @else { <span class="avatar">{{ initials(r.name) }}</span> }
+            <div>
+              <strong>{{ r.name }}</strong> <span class="verified">✔ Verified</span>
+              <small>{{ r.city }} · {{ r.product }}</small>
+            </div>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

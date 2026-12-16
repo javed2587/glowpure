@@ -1,0 +1,50 @@
+<div class="page-banner"><h1>Your Cart</h1></div>
+
+<section class="section">
+  <div class="container">
+    @if (cart.lines().length === 0) {
+      <div class="empty">
+        <div class="icon">🛍️</div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven’t added anything yet.</p>
+        <a routerLink="/products" class="btn btn-primary">Start Shopping</a>
+      </div>
+    } @else {
+      <div class="layout">
+        <div class="items">
+          @for (line of cart.lines(); track line.product.id) {
+            <div class="row">
+              <img [src]="line.product.images[0]" [alt]="line.product.name" />
+              <div class="details">
+                <a [routerLink]="['/product', line.product.id]"><h3>{{ line.product.name }}</h3></a>
+                <small>{{ line.product.size }} · {{ site.currency }} {{ line.product.price | number }}</small>
+                <div class="qty">
+                  <button (click)="cart.setQuantity(line.product.id, line.quantity - 1)">−</button>
+                  <span>{{ line.quantity }}</span>
+                  <button (click)="cart.setQuantity(line.product.id, line.quantity + 1)">+</button>
+                </div>
+              </div>
+              <div class="right">
+                <strong>{{ site.currency }} {{ line.total | number }}</strong>
+                <button class="remove" (click)="cart.remove(line.product.id)">Remove</button>
+              </div>
+            </div>
+          }
+          <a routerLink="/products" class="continue">← Continue shopping</a>
+        </div>
+
+        <aside class="summary">
+          <h3>Order Summary</h3>
+          <p><span>Subtotal</span><span>{{ site.currency }} {{ cart.subtotal() | number }}</span></p>
+          <p><span>Delivery</span><span>{{ cart.delivery() === 0 ? 'FREE' : site.currency + ' ' + cart.delivery() }}</span></p>
+          @if (cart.delivery() > 0) {
+            <p class="hint">Add {{ site.currency }} {{ site.freeDeliveryAbove - cart.subtotal() | number }} more for FREE delivery</p>
+          }
+          <p class="total"><span>Total</span><span>{{ site.currency }} {{ cart.grandTotal() | number }}</span></p>
+          <a routerLink="/checkout" class="btn btn-primary btn-block">Proceed to Checkout</a>
+          <p class="secure">🔒 Cash on Delivery · No online payment needed</p>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

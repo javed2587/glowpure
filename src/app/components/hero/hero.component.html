@@ -1,0 +1,41 @@
+<section class="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="container hero-grid">
+    <div class="copy fade-up">
+      <span class="eyebrow">✦ Pure Skincare · Real Results</span>
+      <h1>Reveal Your <em>Natural</em> Glow</h1>
+      <p>Clean, gentle and powerful skincare made with nature’s best ingredients, so your skin looks healthy, bright and confident every single day.</p>
+      <div class="cta">
+        <a routerLink="/products" class="btn btn-primary">Shop Now →</a>
+        <a routerLink="/" fragment="videos" class="btn btn-outline">▶ Watch Video</a>
+      </div>
+      <div class="stats">
+        <div><strong>10K+</strong><span>Happy Customers</span></div>
+        <div><strong>4.9★</strong><span>Average Rating</span></div>
+        <div><strong>100%</strong><span>Original Products</span></div>
+      </div>
+    </div>
+
+    <div class="visual fade-up">
+      <div class="ring">
+        <svg viewBox="0 0 200 200"><defs><path id="circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+          <text><textPath href="#circle">GLOW PURE · NATURAL SKINCARE · GLOW PURE · NATURAL SKINCARE ·</textPath></text></svg>
+      </div>
+      <img class="main" src="images/products/serum.svg" alt="Glow Pure Vitamin C Serum" />
+      <img class="float f1" src="images/products/cream.svg" alt="" />
+      <img class="float f2" src="images/products/sunscreen.svg" alt="" />
+      <div class="tag t1">🌿 100% Natural</div>
+      <div class="tag t2">⭐ Best Seller</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="track">
+    @for (item of [marquee, marquee]; track $index) {
+      @for (word of item; track word) { <span>✦ {{ word }}</span> }
+    }
+  </div>
+</div>

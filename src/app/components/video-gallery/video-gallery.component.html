@@ -1,0 +1,17 @@
+<section class="section videos" id="videos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Watch the Glow</span>
+      <h2>See Glow Pure in Action</h2>
+      <p>Real routines, real textures, real results.</p>
+    </div>
+    <div class="grid">
+      @for (v of videos; track $index) {
+        <div class="item">
+          <div class="frame"><app-video-player [video]="v.video" /></div>
+          <h3>{{ v.title }}</h3>
+        </div>
+      }
+    </div>
+  </div>
+</section>

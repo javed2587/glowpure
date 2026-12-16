@@ -1,0 +1,19 @@
+@if (fullPage()) {
+  <div class="page-banner"><h1>Shop All Products</h1><p>Everything your skin needs to glow</p></div>
+}
+<section class="section" id="products">
+  <div class="container">
+    @if (!fullPage()) {
+      <div class="section-head">
+        <span class="eyebrow">Our Collection</span>
+        <h2>Skincare That Loves You Back</h2>
+        <p>Handpicked formulas for a clean, simple and effective routine.</p>
+      </div>
+    }
+    <div class="grid">
+      @for (p of products; track p.id) {
+        <app-product-card [product]="p" />
+      }
+    </div>
+  </div>
+</section>

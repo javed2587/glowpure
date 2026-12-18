@@ -19,8 +19,8 @@ import { FEATURES } from '../../config/site.config';
     @if(features.reviews){<app-reviews />} 
     <section class="cta-band">
       <div class="container">
-        <!-- <h2>Ready to start your glow journey?</h2>
-        <p>Order today. Pay with Cash on Delivery.</p> -->
+        <h2>Ready to start your glow journey?</h2>
+        <p>Order today. Pay with Cash on Delivery.</p>
         <a routerLink="/products" class="btn btn-gold">Shop the Collection</a>
       </div>
     </section>

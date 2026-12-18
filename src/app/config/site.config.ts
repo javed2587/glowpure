@@ -22,10 +22,10 @@ export const SITE = {
   currency: 'Rs.',
   deliveryCharges: 200,
   freeDeliveryAbove: 3000, // free delivery when subtotal >= this amount
-  phone: '+92 300 0000000',
-  whatsapp: '923000000000', // country code + number, no + or spaces
-  email: 'info@glowpure.com',
-  instagram: 'https://instagram.com/',
+  phone: '+92 321 2000560',
+  whatsapp: '923212000560', // country code + number, no + or spaces
+  email: 'glowpure2266@gmail.com',
+  instagram: 'https://instagram.com/glowpure.skincare',
   facebook: 'https://facebook.com/',
-  tiktok: 'https://tiktok.com/',
+  tiktok: 'https://tiktok.com/glowpure.skincare',
 };
